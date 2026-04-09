@@ -3,348 +3,431 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>08 - Chat Grupo Mensagens</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Chat Grupo Mensagens — Vinkulus</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    font-family: 'Sora', sans-serif;
-    background: #0A0A0F;
-    color: #FFFFFF;
-    width: 390px;
-    height: 844px;
-    overflow: hidden;
-    position: relative;
-    margin: 0 auto;
-  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  .screen {
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #08080E;
+    color: #F0F0FF;
     width: 390px;
     height: 844px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    position: relative;
   }
 
-  /* Status bar */
-  .status-bar {
-    height: 44px;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #1A1A2E, #661E91);
-    font-size: 12px;
-    font-weight: 600;
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
   }
-  .status-bar span { opacity: 0.8; }
+  .orb-1 {
+    width: 240px; height: 240px;
+    background: rgba(123, 47, 191, 0.12);
+    top: -50px; right: -60px;
+  }
+  .orb-2 {
+    width: 180px; height: 180px;
+    background: rgba(187, 255, 0, 0.05);
+    bottom: 60px; left: -50px;
+  }
 
   /* Header */
   .header {
-    background: linear-gradient(135deg, #1A1A2E 30%, rgba(102, 30, 145, 0.6));
-    padding: 12px 16px;
+    position: relative;
+    z-index: 100;
+    background: linear-gradient(135deg, rgba(123,47,191,0.22), rgba(20,20,42,0.85));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 16px;
     display: flex;
     align-items: center;
     gap: 12px;
-    border-bottom: 1px solid rgba(102, 30, 145, 0.25);
   }
   .header-back {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  .header-back svg { width: 20px; height: 20px; }
-  .header-info { flex: 1; min-width: 0; }
-  .header-info .name {
-    font-size: 16px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .header-info .members {
-    font-size: 12px;
-    color: #9090A8;
-    margin-top: 2px;
-  }
-  .header-actions { display: flex; gap: 12px; }
-  .header-actions .icon-btn {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.06);
     border-radius: 50%;
-    background: rgba(255,255,255,0.08);
     cursor: pointer;
-    border: none;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.06);
   }
-  .header-actions .icon-btn svg { width: 18px; height: 18px; }
+  .header-back svg { width: 18px; height: 18px; stroke: #F0F0FF; fill: none; stroke-width: 2; }
+  .header-info { flex: 1; min-width: 0; }
+  .header-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #F0F0FF;
+  }
+  .header-subtitle { font-size: 12px; color: #7878A0; margin-top: 2px; }
+  .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .header-icon-btn {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+  }
+  .header-icon-btn:active { background: rgba(255,255,255,0.12); }
+  .header-icon-btn svg { width: 16px; height: 16px; stroke: #F0F0FF; fill: none; stroke-width: 1.8; }
 
-  /* Chat messages area */
-  .chat-messages {
+  /* Chat area */
+  .chat-area {
     flex: 1;
     overflow-y: auto;
-    padding: 16px;
+    padding: 16px 16px 8px;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    background: #0A0A0F;
+    gap: 6px;
   }
+  .chat-area::-webkit-scrollbar { width: 0; }
 
   /* Watermark */
-  .chat-messages::before {
+  .chat-area::before {
     content: '';
-    position: fixed;
-    top: 100px;
-    left: 0;
-    right: 0;
-    bottom: 80px;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M10 30 Q10 15 25 15 L35 15 Q50 15 50 30 Q50 45 35 45 L20 45 L12 52 L14 44 Q10 40 10 30Z' fill='none' stroke='%23661E91' stroke-width='1.5'/%3E%3C/svg%3E");
-    background-size: 80px 80px;
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 18px 14px at 60px 100px, rgba(123,47,191,0.025) 0%, transparent 100%),
+      radial-gradient(ellipse 14px 11px at 280px 220px, rgba(123,47,191,0.02) 0%, transparent 100%),
+      radial-gradient(ellipse 16px 13px at 150px 400px, rgba(123,47,191,0.025) 0%, transparent 100%);
     pointer-events: none;
     z-index: 0;
   }
 
-  /* Message bubble — others (left) */
-  .message { position: relative; z-index: 1; max-width: 82%; }
-  .message.left { align-self: flex-start; }
-  .message.right { align-self: flex-end; }
-
-  .bubble-left {
-    background: linear-gradient(135deg, rgba(102, 30, 145, 0.85), rgba(102, 30, 145, 0.6));
-    border-radius: 16px 16px 16px 4px;
-    padding: 14px;
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(102, 30, 145, 0.3);
-  }
-
-  .bubble-left .live-header {
+  /* Date divider */
+  .date-divider {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin: 12px 0 8px;
+    position: relative;
+    z-index: 1;
   }
-  .bubble-left .live-header svg { width: 20px; height: 20px; flex-shrink: 0; }
-  .bubble-left .live-header span {
-    font-size: 14px;
+  .date-divider::before,
+  .date-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+  .date-divider span {
+    font-size: 11px;
+    color: #7878A0;
+    background: rgba(20,20,42,0.7);
+    backdrop-filter: blur(12px);
+    padding: 4px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.06);
+    white-space: nowrap;
+  }
+
+  /* Message row */
+  .msg-row {
+    display: flex;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 4px;
+  }
+  .msg-row.left { align-items: flex-end; justify-content: flex-start; }
+  .msg-row.right { justify-content: flex-end; }
+
+  /* Avatar */
+  .msg-avatar {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7B2FBF, #C76BFF);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
     font-weight: 600;
+    color: #fff;
+    align-self: flex-end;
   }
 
-  .join-btn {
+  /* Bubble left */
+  .bubble-left {
+    max-width: 280px;
+    background: rgba(123,47,191,0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(123,47,191,0.15);
+    border-radius: 18px 18px 18px 6px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .bubble-left .msg-label {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: #FFFFFF;
-    color: #661E91;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 16px;
+    gap: 6px;
     font-family: 'Sora', sans-serif;
     font-size: 13px;
     font-weight: 600;
+    color: #F0F0FF;
+    margin-bottom: 8px;
+  }
+  .bubble-left .msg-label svg {
+    width: 14px; height: 14px;
+    stroke: #C76BFF;
+    fill: none;
+    stroke-width: 2;
+  }
+  .bubble-left .msg-join-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    color: #C76BFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
-    width: 100%;
+    transition: background 0.2s;
+    margin-bottom: 4px;
   }
-  .join-btn .play-icon {
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 6px 0 6px 10px;
-    border-color: transparent transparent transparent #661E91;
+  .bubble-left .msg-join-btn:active { background: rgba(255,255,255,0.15); }
+  .bubble-left .msg-join-btn svg {
+    width: 12px; height: 12px;
+    fill: #C76BFF;
+    stroke: none;
   }
-
-  .timestamp {
+  .msg-time {
     font-size: 11px;
-    color: #9090A8;
-    margin-top: 6px;
+    color: #5a5a7a;
+    margin-top: 4px;
   }
-  .message.right .timestamp { text-align: right; }
 
-  /* User's own bubble (right) */
+  /* Bubble right */
   .bubble-right {
-    background: linear-gradient(135deg, rgba(184, 100, 235, 0.5), rgba(102, 30, 145, 0.7));
-    border-radius: 16px 16px 4px 16px;
-    padding: 12px 16px;
-    border: 1px solid rgba(187, 255, 0, 0.15);
+    max-width: 260px;
+    background: rgba(20, 20, 42, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(187,255,0,0.15);
+    border-radius: 18px 18px 6px 18px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2), 0 0 12px rgba(187,255,0,0.05);
   }
-  .bubble-right p {
+  .bubble-right .msg-text {
     font-size: 14px;
+    color: #F0F0FF;
     line-height: 1.4;
+  }
+  .bubble-right .msg-time-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 11px;
+    color: #7878A0;
+    margin-top: 4px;
+  }
+  .bubble-right .msg-time-right .check {
+    color: #BBFF00;
+    font-size: 11px;
+    letter-spacing: -2px;
   }
 
   /* Input bar */
   .input-bar {
-    padding: 12px 16px 28px;
-    background: #12121E;
+    position: relative;
+    z-index: 100;
+    padding: 10px 12px 24px;
+    background: rgba(20, 20, 42, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid rgba(255,255,255,0.06);
     display: flex;
     align-items: center;
-    gap: 10px;
-    border-top: 1px solid rgba(102, 30, 145, 0.15);
+    gap: 8px;
   }
-  .attach-btn {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border: none;
+  .input-icon-btn {
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
+    border-radius: 50%;
+    transition: background 0.2s;
   }
-  .attach-btn svg { width: 20px; height: 20px; }
+  .input-icon-btn:active { background: rgba(255,255,255,0.06); }
+  .input-icon-btn svg { width: 20px; height: 20px; stroke: #7878A0; fill: none; stroke-width: 1.8; }
+
   .input-field {
     flex: 1;
-    height: 44px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.06);
     border-radius: 50px;
-    border: 1px solid rgba(102, 30, 145, 0.25);
-    background: rgba(255,255,255,0.06);
-    padding: 0 18px;
-    font-family: 'Sora', sans-serif;
+    padding: 11px 16px;
+    color: #F0F0FF;
+    font-family: 'Inter', sans-serif;
     font-size: 13px;
-    color: #FFFFFF;
     outline: none;
   }
-  .input-field::placeholder { color: #9090A8; }
-  .input-field:focus { border-color: rgba(102, 30, 145, 0.5); }
-  .send-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #661E91, #B864EB);
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .input-field::placeholder { color: #4a4a6a; }
+
+  .emoji-btn {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    box-shadow: 0 4px 16px rgba(102, 30, 145, 0.4);
+    border-radius: 50%;
   }
-  .send-btn svg { width: 18px; height: 18px; }
+  .emoji-btn svg { width: 20px; height: 20px; stroke: #7878A0; fill: none; stroke-width: 1.6; }
+
+  .send-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7B2FBF, #C76BFF);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(123,47,191,0.3);
+    transition: transform 0.15s;
+  }
+  .send-btn:active { transform: scale(0.93); }
+  .send-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+
+  .mic-btn {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .mic-btn svg { width: 19px; height: 19px; stroke: #7878A0; fill: none; stroke-width: 1.8; }
 </style>
 </head>
 <body>
-<div class="screen">
-  <!-- Status Bar -->
-  <div class="status-bar">
-    <span>9:41</span>
-    <span>&#x1F4F6; &#x1F50B;</span>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-back">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
   </div>
-
-  <!-- Header -->
-  <div class="header">
-    <div class="header-back">
-      <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-      </svg>
-    </div>
-    <div class="header-info">
-      <div class="name">eddie</div>
-      <div class="members">2 membros</div>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn">
-        <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9A2.25 2.25 0 0013.5 5.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
-        </svg>
-      </button>
-      <button class="icon-btn">
-        <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128H5.228A2.25 2.25 0 013 16.878V7.5a2.25 2.25 0 012.25-2.25h9a2.25 2.25 0 012.25 2.25v3"/>
-          <circle cx="9" cy="7" r="3" stroke="#FFFFFF" fill="none"/>
-        </svg>
-      </button>
-      <button class="icon-btn">
-        <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
-          <circle cx="12" cy="12" r="3" stroke="#FFFFFF" fill="none"/>
-        </svg>
-      </button>
-    </div>
+  <div class="header-info">
+    <div class="header-title">eddie</div>
+    <div class="header-subtitle">2 membros</div>
   </div>
-
-  <!-- Chat Messages -->
-  <div class="chat-messages">
-    <!-- Message 1 — Aula ao vivo -->
-    <div class="message left">
-      <div class="bubble-left">
-        <div class="live-header">
-          <svg fill="none" viewBox="0 0 24 24" stroke="#B864EB" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9A2.25 2.25 0 0013.5 5.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
-          </svg>
-          <span>Aula ao vivo - eddie</span>
-        </div>
-        <button class="join-btn">
-          <div class="play-icon"></div>
-          Entrar na Aula ao Vivo
-        </button>
-      </div>
-      <div class="timestamp">94d atras</div>
+  <div class="header-actions">
+    <div class="header-icon-btn">
+      <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
     </div>
-
-    <!-- Message 2 — Aula ao vivo -->
-    <div class="message left">
-      <div class="bubble-left">
-        <div class="live-header">
-          <svg fill="none" viewBox="0 0 24 24" stroke="#B864EB" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9A2.25 2.25 0 0013.5 5.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
-          </svg>
-          <span>Aula ao vivo - eddie</span>
-        </div>
-        <button class="join-btn">
-          <div class="play-icon"></div>
-          Entrar na Aula ao Vivo
-        </button>
-      </div>
-      <div class="timestamp">94d atras</div>
+    <div class="header-icon-btn">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     </div>
-
-    <!-- Message 3 — Aula ao vivo -->
-    <div class="message left">
-      <div class="bubble-left">
-        <div class="live-header">
-          <svg fill="none" viewBox="0 0 24 24" stroke="#B864EB" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9A2.25 2.25 0 0013.5 5.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
-          </svg>
-          <span>Aula ao vivo - eddie</span>
-        </div>
-        <button class="join-btn">
-          <div class="play-icon"></div>
-          Entrar na Aula ao Vivo
-        </button>
-      </div>
-      <div class="timestamp">94d atras</div>
+    <div class="header-icon-btn">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </div>
-
-    <!-- User's own message (right) -->
-    <div class="message right">
-      <div class="bubble-right">
-        <p>teste de mensagem</p>
-      </div>
-      <div class="timestamp">Agora</div>
-    </div>
-  </div>
-
-  <!-- Input Bar -->
-  <div class="input-bar">
-    <button class="attach-btn">
-      <svg fill="none" viewBox="0 0 24 24" stroke="#9090A8" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13"/>
-      </svg>
-    </button>
-    <input class="input-field" type="text" placeholder="Digite sua mensagem...">
-    <button class="send-btn">
-      <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-      </svg>
-    </button>
   </div>
 </div>
+
+<!-- Chat messages -->
+<div class="chat-area">
+  <!-- Date divider -->
+  <div class="date-divider"><span>Hoje</span></div>
+
+  <!-- Message 1 from others -->
+  <div class="msg-row left">
+    <div class="msg-avatar">E</div>
+    <div class="bubble-left">
+      <div class="msg-label">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        Aula ao vivo - eddie
+      </div>
+      <div class="msg-join-btn">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Entrar na Aula ao Vivo
+      </div>
+      <div class="msg-time">94d atras</div>
+    </div>
+  </div>
+
+  <!-- Message 2 from others -->
+  <div class="msg-row left">
+    <div class="msg-avatar">E</div>
+    <div class="bubble-left">
+      <div class="msg-label">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        Aula ao vivo - eddie
+      </div>
+      <div class="msg-join-btn">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Entrar na Aula ao Vivo
+      </div>
+      <div class="msg-time">94d atras</div>
+    </div>
+  </div>
+
+  <!-- Message 3 from others -->
+  <div class="msg-row left">
+    <div class="msg-avatar">E</div>
+    <div class="bubble-left">
+      <div class="msg-label">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        Aula ao vivo - eddie
+      </div>
+      <div class="msg-join-btn">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Entrar na Aula ao Vivo
+      </div>
+      <div class="msg-time">94d atras</div>
+    </div>
+  </div>
+
+  <!-- User's own message -->
+  <div class="msg-row right">
+    <div class="bubble-right">
+      <div class="msg-text">teste de mensagem</div>
+      <div class="msg-time-right">
+        Agora
+        <span class="check">&#10003;&#10003;</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Input bar -->
+<div class="input-bar">
+  <div class="input-icon-btn">
+    <!-- Paperclip -->
+    <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+  </div>
+  <input class="input-field" type="text" placeholder="Digite sua mensagem...">
+  <div class="emoji-btn">
+    <!-- Smile -->
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+  </div>
+  <div class="send-btn">
+    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+  </div>
+  <div class="mic-btn">
+    <!-- Mic -->
+    <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+  </div>
+</div>
+
 </body>
 </html>

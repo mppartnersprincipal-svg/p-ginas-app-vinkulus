@@ -4,24 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Vinkulus - Cadastrar Local</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html {
     font-family: 'Sora', sans-serif;
-    background: #0A0A0F;
-    color: #FFFFFF;
+    background: #08080E;
+    color: #F0F0FF;
     -webkit-font-smoothing: antialiased;
   }
   body {
     width: 390px;
     height: 844px;
     margin: 0 auto;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
+    position: relative;
     font-family: 'Sora', sans-serif;
-    background: #0A0A0F;
-    color: #FFFFFF;
+    background: #08080E;
+    color: #F0F0FF;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -29,38 +29,74 @@
   .status-bar {
     width: 100%;
     height: 54px;
-    background: #0A0A0F;
+    background: transparent;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    padding: 0 24px 8px;
-    position: relative;
-    z-index: 10;
+    padding: 0 28px 8px;
+    position: absolute;
+    top: 0;
+    z-index: 20;
   }
   .status-bar .time {
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.5px;
+    color: #F0F0FF;
+  }
+  .status-bar .notch {
+    width: 120px;
+    height: 28px;
+    background: #000;
+    border-radius: 0 0 18px 18px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
   }
   .status-bar .icons {
     display: flex;
     gap: 6px;
     align-items: center;
   }
-  .status-bar .icons svg { width: 18px; height: 18px; }
+  .status-bar .icons svg { width: 17px; height: 17px; }
 
-  /* Map Area - Top portion */
+  /* Map Area */
   .map-container {
-    position: relative;
-    width: 100%;
-    height: calc(100% - 54px);
-    background: #0E0E18;
+    position: absolute;
+    inset: 0;
+    background: #1A1A30;
     overflow: hidden;
   }
 
+  /* Ambient gradient orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .orb-1 {
+    width: 250px;
+    height: 250px;
+    background: rgba(123, 47, 191, 0.07);
+    top: -60px;
+    right: -60px;
+  }
+  .orb-2 {
+    width: 200px;
+    height: 200px;
+    background: rgba(199, 107, 255, 0.04);
+    top: 15%;
+    left: -80px;
+  }
+
+  /* Grid */
   .map-grid {
     position: absolute;
     inset: 0;
+    z-index: 2;
     background-image:
       linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
@@ -76,39 +112,58 @@
     background-size: 20px 20px;
   }
 
+  /* Roads */
   .map-road-h {
     position: absolute;
     height: 3px;
-    background: rgba(255,255,255,0.035);
+    background: rgba(255,255,255,0.04);
     border-radius: 2px;
+    z-index: 3;
   }
   .map-road-v {
     position: absolute;
     width: 3px;
-    background: rgba(255,255,255,0.035);
+    background: rgba(255,255,255,0.04);
     border-radius: 2px;
+    z-index: 3;
+  }
+
+  /* Street labels */
+  .street-label {
+    position: absolute;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    color: rgba(120, 120, 160, 0.22);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 4;
+    pointer-events: none;
   }
 
   /* User Pin with Tooltip */
   .user-pin-group {
     position: absolute;
-    top: 18%;
+    top: 14%;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    z-index: 5;
+    z-index: 8;
   }
 
   .tooltip {
-    background: #1A1A2E;
-    border: 1px solid rgba(102, 30, 145, 0.35);
-    border-radius: 12px;
-    padding: 10px 16px;
-    margin-bottom: 10px;
+    background: rgba(20, 20, 42, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(123, 47, 191, 0.3);
+    border-radius: 14px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
     white-space: nowrap;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 20px rgba(102, 30, 145, 0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 40px rgba(123, 47, 191, 0.1);
     position: relative;
   }
   .tooltip::after {
@@ -119,35 +174,39 @@
     transform: translateX(-50%) rotate(45deg);
     width: 12px;
     height: 12px;
-    background: #1A1A2E;
-    border-right: 1px solid rgba(102, 30, 145, 0.35);
-    border-bottom: 1px solid rgba(102, 30, 145, 0.35);
+    background: rgba(20, 20, 42, 0.75);
+    border-right: 1px solid rgba(123, 47, 191, 0.3);
+    border-bottom: 1px solid rgba(123, 47, 191, 0.3);
   }
   .tooltip-name {
     font-size: 14px;
     font-weight: 600;
-    color: #FFFFFF;
+    color: #F0F0FF;
   }
   .tooltip-detail {
+    font-family: 'Inter', sans-serif;
     font-size: 11px;
-    color: #9090A8;
-    margin-top: 2px;
+    color: #7878A0;
+    margin-top: 3px;
   }
 
   .user-pin {
-    width: 44px;
-    height: 44px;
-    background: linear-gradient(135deg, #661E91, #B864EB);
-    border-radius: 14px;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #7B2FBF, #C76BFF);
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 20px rgba(102, 30, 145, 0.5);
+    box-shadow: 0 6px 24px rgba(123, 47, 191, 0.5), 0 0 40px rgba(123, 47, 191, 0.15);
+    border: 2px solid rgba(255,255,255,0.2);
   }
   .user-pin svg {
     width: 22px;
     height: 22px;
-    fill: #FFFFFF;
+    stroke: #FFFFFF;
+    fill: none;
+    stroke-width: 1.5;
   }
 
   /* Bottom Sheet Form */
@@ -156,152 +215,307 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: #1A1A2E;
-    border-radius: 24px 24px 0 0;
-    padding: 12px 24px 40px;
+    background: rgba(20, 20, 42, 0.85);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-radius: 28px 28px 0 0;
+    padding: 14px 28px 36px;
     z-index: 20;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-bottom: none;
     box-shadow:
-      0 -8px 40px rgba(0,0,0,0.5),
-      0 0 60px rgba(102, 30, 145, 0.08),
-      inset 0 1px 0 rgba(102, 30, 145, 0.2);
-    border-top: 1px solid rgba(102, 30, 145, 0.25);
+      0 -12px 48px rgba(0,0,0,0.5),
+      0 0 60px rgba(123, 47, 191, 0.08),
+      inset 0 1px 0 rgba(255,255,255,0.06);
   }
 
   .bottom-sheet::before {
     content: '';
     position: absolute;
     top: -1px;
-    left: 20px;
-    right: 20px;
+    left: 24px;
+    right: 24px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(184, 100, 235, 0.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(199, 107, 255, 0.35), transparent);
     border-radius: 2px;
   }
 
   .drag-handle {
-    width: 36px;
-    height: 4px;
-    background: rgba(255,255,255,0.15);
+    width: 44px;
+    height: 5px;
+    background: rgba(255,255,255,0.12);
     border-radius: 50px;
     margin: 0 auto 20px;
   }
 
   .sheet-title {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
-    color: #FFFFFF;
+    background: linear-gradient(135deg, #C76BFF, #7B2FBF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 6px;
-    letter-spacing: -0.3px;
+    letter-spacing: -0.5px;
   }
 
   .sheet-subtitle {
+    font-family: 'Inter', sans-serif;
     font-size: 13px;
-    color: #9090A8;
-    margin-bottom: 28px;
+    color: #7878A0;
+    margin-bottom: 24px;
     font-weight: 400;
+    line-height: 1.4;
   }
 
   /* Form Fields */
   .form-group {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     position: relative;
   }
 
   .form-label {
     font-size: 12px;
     font-weight: 500;
-    color: #9090A8;
+    color: #7878A0;
     margin-bottom: 8px;
     display: block;
     letter-spacing: 0.3px;
   }
 
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input-icon {
+    position: absolute;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .input-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: #4A4A6A;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
   .form-input {
     width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid rgba(255,255,255,0.1);
-    padding: 10px 0;
-    font-size: 15px;
-    font-family: 'Sora', sans-serif;
-    color: #FFFFFF;
+    background: rgba(20, 20, 42, 0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 14px 16px 14px 44px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: #F0F0FF;
     outline: none;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
   }
   .form-input::placeholder {
-    color: rgba(144, 144, 168, 0.5);
+    color: #4A4A6A;
+    font-weight: 400;
   }
   .form-input:focus {
-    border-bottom-color: #B864EB;
+    border-color: rgba(123, 47, 191, 0.5);
+    box-shadow: 0 0 20px rgba(123, 47, 191, 0.12), inset 0 0 0 1px rgba(123, 47, 191, 0.15);
+  }
+  .form-input:focus + .input-icon svg,
+  .form-input:focus ~ .input-icon svg {
+    stroke: #C76BFF;
   }
 
-  /* Focused state example for first field */
-  .form-group.focused .form-input {
-    border-bottom-color: #B864EB;
+  .form-textarea {
+    width: 100%;
+    background: rgba(20, 20, 42, 0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 14px 16px 14px 44px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: #F0F0FF;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+    resize: none;
+    min-height: 80px;
   }
-  .form-group.focused .form-label {
-    color: #B864EB;
+  .form-textarea::placeholder {
+    color: #4A4A6A;
+    font-weight: 400;
+  }
+  .form-textarea:focus {
+    border-color: rgba(123, 47, 191, 0.5);
+    box-shadow: 0 0 20px rgba(123, 47, 191, 0.12), inset 0 0 0 1px rgba(123, 47, 191, 0.15);
   }
 
-  /* Dropdown */
+  /* Select dropdown */
   .form-select-wrapper {
     position: relative;
   }
   .form-select {
     width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid rgba(255,255,255,0.1);
-    padding: 10px 0;
-    font-size: 15px;
-    font-family: 'Sora', sans-serif;
-    color: #FFFFFF;
+    background: rgba(20, 20, 42, 0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 14px 44px 14px 44px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: #F0F0FF;
     outline: none;
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
   }
   .form-select:focus {
-    border-bottom-color: #B864EB;
+    border-color: rgba(123, 47, 191, 0.5);
+    box-shadow: 0 0 20px rgba(123, 47, 191, 0.12), inset 0 0 0 1px rgba(123, 47, 191, 0.15);
   }
   .form-select option {
-    background: #1A1A2E;
-    color: #FFFFFF;
+    background: #14142A;
+    color: #F0F0FF;
+    padding: 8px;
   }
   .select-arrow {
     position: absolute;
-    right: 4px;
+    right: 16px;
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
   }
   .select-arrow svg {
-    width: 20px;
-    height: 20px;
-    fill: #9090A8;
+    width: 18px;
+    height: 18px;
+    stroke: #4A4A6A;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* Visibility toggle */
+  .visibility-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: rgba(20, 20, 42, 0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+  }
+  .visibility-label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .visibility-label-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #F0F0FF;
+  }
+  .visibility-label-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #4A4A6A;
+  }
+  .toggle-switch {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    transition: background 0.3s ease;
+  }
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background: #7878A0;
+    border-radius: 50%;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .toggle-switch input:checked + .toggle-slider {
+    background: linear-gradient(135deg, #7B2FBF, #C76BFF);
+  }
+  .toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(20px);
+    background: #FFFFFF;
   }
 
   /* Submit Button */
   .btn-submit {
     width: 100%;
     padding: 16px;
-    background: linear-gradient(135deg, #661E91, #B864EB);
+    background: linear-gradient(135deg, #7B2FBF, #C76BFF);
     border: none;
     border-radius: 50px;
     font-family: 'Sora', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #FFFFFF;
     letter-spacing: 1.5px;
     cursor: pointer;
-    margin-top: 8px;
-    box-shadow: 0 4px 24px rgba(102, 30, 145, 0.4);
+    margin-top: 4px;
+    box-shadow: 0 6px 28px rgba(123, 47, 191, 0.4), 0 0 40px rgba(123, 47, 191, 0.1);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    animation: shimmer 3s infinite;
+  }
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
   }
   .btn-submit:active {
-    transform: scale(0.98);
-    box-shadow: 0 2px 16px rgba(102, 30, 145, 0.5);
+    transform: scale(0.97);
+    box-shadow: 0 3px 16px rgba(123, 47, 191, 0.5);
+  }
+
+  .terms-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #4A4A6A;
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.4;
+  }
+  .terms-text a {
+    color: #7878A0;
+    text-decoration: underline;
+    text-decoration-color: rgba(120, 120, 160, 0.3);
+    text-underline-offset: 2px;
   }
 </style>
 </head>
@@ -310,29 +524,38 @@
 <!-- Status Bar -->
 <div class="status-bar">
   <span class="time">9:41</span>
+  <div class="notch"></div>
   <div class="icons">
-    <svg viewBox="0 0 24 24" fill="#fff"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
-    <svg viewBox="0 0 24 24" fill="#fff"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+    <svg viewBox="0 0 24 24" stroke="#F0F0FF" fill="none" stroke-width="1.5"><path d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" stroke="#F0F0FF" fill="none" stroke-width="1.5"><path d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h15A2.25 2.25 0 0021 15.75v-6a2.25 2.25 0 00-2.25-2.25h-15A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
 </div>
 
 <!-- Map -->
 <div class="map-container">
+  <!-- Ambient orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
   <div class="map-grid"></div>
 
-  <div class="map-road-h" style="top: 15%; left: 0; width: 100%;"></div>
-  <div class="map-road-h" style="top: 35%; left: 10%; width: 65%;"></div>
-  <div class="map-road-v" style="left: 30%; top: 0; height: 45%;"></div>
-  <div class="map-road-v" style="left: 70%; top: 5%; height: 40%;"></div>
+  <!-- Roads -->
+  <div class="map-road-h" style="top: 12%; left: 0; width: 100%;"></div>
+  <div class="map-road-h" style="top: 28%; left: 10%; width: 65%;"></div>
+  <div class="map-road-v" style="left: 30%; top: 0; height: 38%;"></div>
+  <div class="map-road-v" style="left: 70%; top: 3%; height: 32%;"></div>
+
+  <!-- Street labels -->
+  <div class="street-label" style="top: 11%; left: 35%; transform: translateY(-12px);">Av. Sao Paulo</div>
 
   <!-- User Pin with Tooltip -->
   <div class="user-pin-group">
     <div class="tooltip">
       <div class="tooltip-name">Eddie</div>
-      <div class="tooltip-detail">Sua localização</div>
+      <div class="tooltip-detail">Sua localizacao</div>
     </div>
     <div class="user-pin">
-      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
   </div>
 
@@ -340,36 +563,69 @@
   <div class="bottom-sheet">
     <div class="drag-handle"></div>
     <div class="sheet-title">Cadastrar local</div>
-    <div class="sheet-subtitle">O nome será salvo em maiúsculas.</div>
+    <div class="sheet-subtitle">O nome sera salvo em maiusculas automaticamente.</div>
 
-    <div class="form-group focused">
+    <!-- Nome do local -->
+    <div class="form-group">
       <label class="form-label">Nome do local *</label>
-      <input type="text" class="form-input" placeholder="Ex: PADARIA DO ZÉ">
-    </div>
-
-    <div class="form-group">
-      <label class="form-label">Descrição (opcional)</label>
-      <input type="text" class="form-input" placeholder="Breve descrição do local">
-    </div>
-
-    <div class="form-group">
-      <label class="form-label">Categoria</label>
-      <div class="form-select-wrapper">
-        <select class="form-select">
-          <option value="outro">Outro</option>
-          <option value="comercio">Comércio</option>
-          <option value="servico">Serviço</option>
-          <option value="alimentacao">Alimentação</option>
-          <option value="saude">Saúde</option>
-          <option value="educacao">Educação</option>
-        </select>
-        <span class="select-arrow">
-          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+      <div class="input-wrapper">
+        <input type="text" class="form-input" placeholder="Ex: PADARIA DO ZE">
+        <span class="input-icon">
+          <svg viewBox="0 0 24 24"><path d="M2.25 21h19.5M3.75 3v18m0-18h4.5a2.25 2.25 0 012.25 2.25v3a2.25 2.25 0 01-2.25 2.25h-4.5m0-7.5h4.5a2.25 2.25 0 012.25 2.25v3a2.25 2.25 0 01-2.25 2.25h-4.5M13.5 6.75h6.75M13.5 12h6.75m-6.75 5.25h6.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </div>
     </div>
 
-    <button class="btn-submit">CADASTRAR</button>
+    <!-- Descricao -->
+    <div class="form-group">
+      <label class="form-label">Descricao (opcional)</label>
+      <div class="input-wrapper">
+        <textarea class="form-textarea" rows="3" placeholder="Breve descricao do local"></textarea>
+        <span class="input-icon" style="top: 14px; bottom: auto;">
+          <svg viewBox="0 0 24 24"><path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Categoria -->
+    <div class="form-group">
+      <label class="form-label">Categoria</label>
+      <div class="form-select-wrapper">
+        <div class="input-wrapper">
+          <select class="form-select">
+            <option value="outro">Outro</option>
+            <option value="comercio">Comercio</option>
+            <option value="servico">Servico</option>
+            <option value="alimentacao">Alimentacao</option>
+            <option value="saude">Saude</option>
+            <option value="educacao">Educacao</option>
+          </select>
+          <span class="input-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6h.008v.008H6V6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <span class="select-arrow">
+          <svg viewBox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Visibilidade toggle -->
+    <div class="visibility-row">
+      <div class="visibility-label">
+        <span class="visibility-label-title">Visibilidade</span>
+        <span class="visibility-label-desc">Publico — visivel para todos</span>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-submit">CADASTRAR LOCAL</button>
+
+    <p class="terms-text">Ao cadastrar voce concorda com os <a href="#">termos de uso</a></p>
   </div>
 </div>
 
