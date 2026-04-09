@@ -9,8 +9,8 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html {
     font-family: 'Sora', sans-serif;
-    background: #08080E;
-    color: #F0F0FF;
+    background: #F5F5FA;
+    color: #1A1A2E;
     -webkit-font-smoothing: antialiased;
   }
   body {
@@ -20,8 +20,8 @@
     overflow: hidden;
     position: relative;
     font-family: 'Sora', sans-serif;
-    background: #08080E;
-    color: #F0F0FF;
+    background: #F5F5FA;
+    color: #1A1A2E;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -42,7 +42,7 @@
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.5px;
-    color: #F0F0FF;
+    color: #1A1A2E;
   }
   .status-bar .notch {
     width: 120px;
@@ -65,7 +65,7 @@
   .map-container {
     position: absolute;
     inset: 0;
-    background: #1A1A30;
+    background: #E8E8F0;
     overflow: hidden;
   }
 
@@ -80,14 +80,14 @@
   .orb-1 {
     width: 280px;
     height: 280px;
-    background: rgba(123, 47, 191, 0.07);
+    background: rgba(123, 47, 191, 0.06);
     top: -60px;
     left: -80px;
   }
   .orb-2 {
     width: 200px;
     height: 200px;
-    background: rgba(199, 107, 255, 0.05);
+    background: rgba(199, 107, 255, 0.06);
     top: 30%;
     right: -60px;
   }
@@ -98,8 +98,8 @@
     inset: 0;
     z-index: 2;
     background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
     background-size: 60px 60px;
   }
   .map-grid::before {
@@ -107,8 +107,8 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+      linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
     background-size: 20px 20px;
   }
 
@@ -116,14 +116,14 @@
   .map-road-h {
     position: absolute;
     height: 3px;
-    background: rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.06);
     border-radius: 2px;
     z-index: 3;
   }
   .map-road-v {
     position: absolute;
     width: 3px;
-    background: rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.06);
     border-radius: 2px;
     z-index: 3;
   }
@@ -134,7 +134,7 @@
     font-family: 'Inter', sans-serif;
     font-size: 9px;
     font-weight: 500;
-    color: rgba(120, 120, 160, 0.22);
+    color: rgba(100, 100, 140, 0.4);
     letter-spacing: 1.5px;
     text-transform: uppercase;
     white-space: nowrap;
@@ -155,15 +155,15 @@
   }
 
   .tooltip {
-    background: rgba(20, 20, 42, 0.75);
+    background: rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(123, 47, 191, 0.3);
+    border: 1px solid rgba(123, 47, 191, 0.15);
     border-radius: 14px;
     padding: 12px 18px;
     margin-bottom: 12px;
     white-space: nowrap;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 40px rgba(123, 47, 191, 0.1);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 30px rgba(123, 47, 191, 0.08);
     position: relative;
   }
   .tooltip::after {
@@ -174,24 +174,24 @@
     transform: translateX(-50%) rotate(45deg);
     width: 12px;
     height: 12px;
-    background: rgba(20, 20, 42, 0.75);
-    border-right: 1px solid rgba(123, 47, 191, 0.3);
-    border-bottom: 1px solid rgba(123, 47, 191, 0.3);
+    background: rgba(255, 255, 255, 0.75);
+    border-right: 1px solid rgba(123, 47, 191, 0.15);
+    border-bottom: 1px solid rgba(123, 47, 191, 0.15);
   }
   .tooltip-name {
     font-size: 14px;
     font-weight: 600;
-    color: #F0F0FF;
+    color: #1A1A2E;
     letter-spacing: 0.2px;
   }
   .tooltip-detail {
     font-family: 'Inter', sans-serif;
     font-size: 11px;
-    color: #7878A0;
+    color: #6B6B8A;
     margin-top: 3px;
   }
   .tooltip-detail a {
-    color: #C76BFF;
+    color: #7B2FBF;
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s ease;
@@ -205,8 +205,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 24px rgba(123, 47, 191, 0.5), 0 0 40px rgba(123, 47, 191, 0.15);
-    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: 0 6px 24px rgba(123, 47, 191, 0.4), 0 0 40px rgba(123, 47, 191, 0.12);
+    border: 2px solid rgba(255,255,255,0.5);
   }
   .user-pin svg {
     width: 22px;
@@ -222,18 +222,18 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(20, 20, 42, 0.8);
+    background: rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(30px);
     -webkit-backdrop-filter: blur(30px);
     border-radius: 28px 28px 0 0;
     padding: 14px 28px 44px;
     z-index: 20;
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(123, 47, 191, 0.1);
     border-bottom: none;
     box-shadow:
-      0 -12px 48px rgba(0,0,0,0.5),
-      0 0 60px rgba(123, 47, 191, 0.08),
-      inset 0 1px 0 rgba(255,255,255,0.06);
+      0 -12px 48px rgba(0,0,0,0.06),
+      0 0 30px rgba(123, 47, 191, 0.08),
+      inset 0 1px 0 rgba(255,255,255,0.8);
   }
 
   /* Purple glow on top edge */
@@ -244,14 +244,14 @@
     left: 24px;
     right: 24px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(199, 107, 255, 0.35), transparent);
+    background: linear-gradient(90deg, transparent, rgba(123, 47, 191, 0.25), transparent);
     border-radius: 2px;
   }
 
   .drag-handle {
     width: 44px;
     height: 5px;
-    background: rgba(255,255,255,0.12);
+    background: rgba(0,0,0,0.1);
     border-radius: 50px;
     margin: 0 auto 22px;
   }
@@ -259,7 +259,7 @@
   .business-name {
     font-size: 24px;
     font-weight: 700;
-    color: #F0F0FF;
+    color: #1A1A2E;
     margin-bottom: 14px;
     letter-spacing: -0.5px;
     line-height: 1.2;
@@ -278,12 +278,12 @@
     display: inline-flex;
     align-items: center;
     padding: 6px 16px;
-    background: rgba(255, 107, 107, 0.12);
-    border: 1px solid rgba(255, 107, 107, 0.25);
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.2);
     border-radius: 50px;
     font-size: 12px;
     font-weight: 600;
-    color: #FF6B6B;
+    color: #E05555;
     letter-spacing: 0.3px;
   }
 
@@ -293,13 +293,13 @@
     gap: 6px;
     font-family: 'Inter', sans-serif;
     font-size: 12px;
-    color: #7878A0;
+    color: #6B6B8A;
     font-weight: 500;
   }
   .distance-badge svg {
     width: 14px;
     height: 14px;
-    stroke: #7878A0;
+    stroke: #6B6B8A;
     fill: none;
     stroke-width: 1.5;
   }
@@ -330,19 +330,19 @@
   }
   .star-empty {
     fill: none;
-    stroke: #4A4A6A;
+    stroke: #C0C0D0;
     stroke-width: 1.5;
   }
   .rating-text {
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     font-weight: 600;
-    color: #F0F0FF;
+    color: #1A1A2E;
   }
   .rating-count {
     font-family: 'Inter', sans-serif;
     font-size: 12px;
-    color: #7878A0;
+    color: #6B6B8A;
     margin-left: 2px;
   }
 
@@ -353,28 +353,28 @@
     gap: 8px;
     margin-bottom: 18px;
     padding: 10px 14px;
-    background: rgba(123, 47, 191, 0.08);
+    background: rgba(123, 47, 191, 0.06);
     border-radius: 12px;
-    border: 1px solid rgba(123, 47, 191, 0.12);
+    border: 1px solid rgba(123, 47, 191, 0.1);
   }
   .people-row svg {
     width: 18px;
     height: 18px;
-    stroke: #C76BFF;
+    stroke: #7B2FBF;
     fill: none;
     stroke-width: 1.5;
   }
   .people-text {
     font-family: 'Inter', sans-serif;
     font-size: 13px;
-    color: #C76BFF;
+    color: #7B2FBF;
     font-weight: 500;
   }
 
   .description {
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-    color: #7878A0;
+    color: #6B6B8A;
     line-height: 1.65;
     font-weight: 400;
     margin-bottom: 24px;
@@ -396,7 +396,7 @@
     font-weight: 600;
     color: #FFFFFF;
     cursor: pointer;
-    box-shadow: 0 4px 20px rgba(123, 47, 191, 0.35), 0 0 40px rgba(123, 47, 191, 0.1);
+    box-shadow: 0 4px 20px rgba(123, 47, 191, 0.3), 0 0 40px rgba(123, 47, 191, 0.08);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
     text-align: center;
   }
@@ -407,12 +407,12 @@
     flex: 1;
     padding: 14px 20px;
     background: transparent;
-    border: 1.5px solid rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(0,0,0,0.1);
     border-radius: 50px;
     font-family: 'Sora', sans-serif;
     font-size: 14px;
     font-weight: 600;
-    color: #F0F0FF;
+    color: #1A1A2E;
     cursor: pointer;
     transition: transform 0.15s ease, border-color 0.2s ease;
     text-align: center;
@@ -430,8 +430,8 @@
   <span class="time">9:41</span>
   <div class="notch"></div>
   <div class="icons">
-    <svg viewBox="0 0 24 24" stroke="#F0F0FF" fill="none" stroke-width="1.5"><path d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <svg viewBox="0 0 24 24" stroke="#F0F0FF" fill="none" stroke-width="1.5"><path d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h15A2.25 2.25 0 0021 15.75v-6a2.25 2.25 0 00-2.25-2.25h-15A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" stroke="#1A1A2E" fill="none" stroke-width="1.5"><path d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" stroke="#1A1A2E" fill="none" stroke-width="1.5"><path d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h15A2.25 2.25 0 0021 15.75v-6a2.25 2.25 0 00-2.25-2.25h-15A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
 </div>
 

@@ -10,8 +10,8 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: #08080E;
-      color: #F0F0FF;
+      background: #F5F5FA;
+      color: #1A1A2E;
       width: 390px;
       min-height: 844px;
       margin: 0 auto;
@@ -34,12 +34,12 @@
     }
     .orb-1 {
       width: 280px; height: 280px;
-      background: rgba(123, 47, 191, 0.12);
+      background: rgba(123, 47, 191, 0.06);
       top: -40px; right: -100px;
     }
     .orb-2 {
       width: 200px; height: 200px;
-      background: rgba(199, 107, 255, 0.06);
+      background: rgba(199, 107, 255, 0.04);
       bottom: 200px; left: -60px;
     }
 
@@ -60,41 +60,43 @@
       width: 38px; height: 38px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
-      background: rgba(20, 20, 42, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 12px;
       transition: all 0.2s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
     }
     .header .back { left: 20px; }
     .header .share { right: 20px; }
     .header .back:active,
     .header .share:active { transform: scale(0.93); }
     .header .back svg,
-    .header .share svg { width: 20px; height: 20px; color: #F0F0FF; }
+    .header .share svg { width: 20px; height: 20px; color: #1A1A2E; }
     .header h1 {
       font-family: 'Sora', sans-serif;
       font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.3px;
+      color: #1A1A2E;
     }
 
     /* ── Hero Banner ── */
     .hero {
       margin: 20px 20px 0;
-      background: rgba(20, 20, 42, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.04);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
       position: relative;
       z-index: 2;
     }
     .hero-gradient {
-      background: linear-gradient(135deg, rgba(123, 47, 191, 0.35) 0%, rgba(58, 14, 46, 0.25) 50%, transparent 100%);
+      background: linear-gradient(135deg, rgba(123, 47, 191, 0.1) 0%, rgba(199, 107, 255, 0.06) 50%, transparent 100%);
       padding: 36px 24px 28px;
       display: flex;
       flex-direction: column;
@@ -103,14 +105,14 @@
     }
     .hero .pin-circle {
       width: 64px; height: 64px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(123, 47, 191, 0.08);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(123, 47, 191, 0.12);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       margin-bottom: 16px;
-      box-shadow: 0 0 40px rgba(123, 47, 191, 0.15);
+      box-shadow: 0 0 30px rgba(123, 47, 191, 0.08);
     }
     .hero .pin-circle svg { width: 30px; height: 30px; }
     .hero .biz-name {
@@ -119,6 +121,7 @@
       font-weight: 700;
       margin-bottom: 10px;
       letter-spacing: -0.3px;
+      color: #1A1A2E;
     }
     .badge {
       display: inline-block;
@@ -131,8 +134,8 @@
       -webkit-backdrop-filter: blur(10px);
     }
     .badge.coral {
-      background: rgba(255, 107, 107, 0.15);
-      color: #FF6B6B;
+      background: rgba(255, 107, 107, 0.12);
+      color: #D94444;
       border: 1px solid rgba(255, 107, 107, 0.15);
     }
 
@@ -151,13 +154,13 @@
       gap: 4px;
       font-size: 14px;
       font-weight: 600;
-      color: #FFD700;
+      color: #D4A800;
     }
-    .hero-stars .num { color: #F0F0FF; margin-left: 4px; font-size: 13px; }
-    .hero-stars svg { width: 15px; height: 15px; fill: #FFD700; }
+    .hero-stars .num { color: #1A1A2E; margin-left: 4px; font-size: 13px; }
+    .hero-stars svg { width: 15px; height: 15px; fill: #D4A800; }
     .hero-counter {
       font-size: 12px;
-      color: #7878A0;
+      color: #6B6B8A;
       display: flex;
       align-items: center;
       gap: 5px;
@@ -171,8 +174,8 @@
       border-radius: 50px;
       font-size: 11px;
       font-weight: 600;
-      background: rgba(80, 200, 120, 0.12);
-      color: #50C878;
+      background: rgba(80, 200, 120, 0.1);
+      color: #2E8B4A;
       border: 1px solid rgba(80, 200, 120, 0.15);
       margin-top: 4px;
     }
@@ -191,7 +194,7 @@
     .separator {
       height: 2px;
       margin: 24px 20px;
-      background: linear-gradient(90deg, transparent, rgba(123, 47, 191, 0.4), rgba(199, 107, 255, 0.3), rgba(123, 47, 191, 0.4), transparent);
+      background: linear-gradient(90deg, transparent, rgba(123, 47, 191, 0.2), rgba(199, 107, 255, 0.15), rgba(123, 47, 191, 0.2), transparent);
       border-radius: 2px;
       position: relative;
       z-index: 2;
@@ -208,10 +211,10 @@
     }
 
     .action-card {
-      background: rgba(20, 20, 42, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 20px;
       padding: 16px;
       display: flex;
@@ -219,12 +222,12 @@
       gap: 14px;
       cursor: pointer;
       transition: all .2s;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
     }
     .action-card:active {
       transform: scale(0.98);
       border-color: rgba(123, 47, 191, 0.3);
-      box-shadow: 0 0 20px rgba(123, 47, 191, 0.12);
+      box-shadow: 0 0 20px rgba(123, 47, 191, 0.08);
     }
 
     .action-icon {
@@ -235,19 +238,19 @@
       position: relative;
     }
     .action-icon.gold {
-      background: rgba(255, 193, 7, 0.12);
-      border: 1px solid rgba(255, 193, 7, 0.1);
+      background: rgba(255, 193, 7, 0.1);
+      border: 1px solid rgba(255, 193, 7, 0.12);
     }
     .action-icon.blue {
-      background: rgba(80, 160, 255, 0.12);
-      border: 1px solid rgba(80, 160, 255, 0.1);
+      background: rgba(80, 160, 255, 0.1);
+      border: 1px solid rgba(80, 160, 255, 0.12);
     }
     .action-icon.green {
-      background: rgba(80, 200, 120, 0.12);
-      border: 1px solid rgba(80, 200, 120, 0.1);
+      background: rgba(80, 200, 120, 0.1);
+      border: 1px solid rgba(80, 200, 120, 0.12);
     }
     .action-icon.purple {
-      background: rgba(123, 47, 191, 0.15);
+      background: rgba(123, 47, 191, 0.1);
       border: 1px solid rgba(123, 47, 191, 0.12);
     }
     .action-icon svg { width: 22px; height: 22px; }
@@ -258,7 +261,7 @@
       width: 10px; height: 10px;
       background: #FF6B6B;
       border-radius: 50%;
-      border: 2px solid #08080E;
+      border: 2px solid #F5F5FA;
     }
 
     .action-text { flex: 1; }
@@ -268,16 +271,17 @@
       font-weight: 600;
       margin-bottom: 3px;
       letter-spacing: -0.2px;
+      color: #1A1A2E;
     }
     .action-text .subtitle {
       font-family: 'Inter', sans-serif;
       font-size: 12px;
-      color: #7878A0;
+      color: #6B6B8A;
       line-height: 1.4;
     }
 
     .action-arrow {
-      color: #7878A0;
+      color: #9090A8;
       flex-shrink: 0;
     }
     .action-arrow svg { width: 18px; height: 18px; }
@@ -292,23 +296,23 @@
       font-family: 'Sora', sans-serif;
       font-size: 14px;
       font-weight: 600;
-      color: #7878A0;
+      color: #6B6B8A;
       text-transform: uppercase;
       letter-spacing: 1px;
       margin-bottom: 12px;
     }
     .about-card {
-      background: rgba(20, 20, 42, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
     }
     .about-card .desc {
       font-size: 14px;
-      color: #9898B0;
+      color: #6B6B8A;
       line-height: 1.6;
       margin-bottom: 12px;
     }
@@ -317,7 +321,7 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: #7878A0;
+      color: #6B6B8A;
     }
     .about-card .address svg { width: 14px; height: 14px; flex-shrink: 0; color: #7B2FBF; }
 
@@ -329,10 +333,10 @@
       transform: translateX(-50%);
       width: 390px;
       height: 76px;
-      background: rgba(12, 12, 20, 0.85);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(30px);
       -webkit-backdrop-filter: blur(30px);
-      border-top: 1px solid rgba(255,255,255,0.06);
+      border-top: 1px solid rgba(0,0,0,0.06);
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -341,12 +345,12 @@
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      color: #7878A0; font-size: 10px; cursor: pointer;
+      color: #9090A8; font-size: 10px; cursor: pointer;
       font-family: 'Inter', sans-serif;
       font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-item.active { color: #BBFF00; }
+    .nav-item.active { color: #7B2FBF; }
     .nav-item svg { width: 22px; height: 22px; }
   </style>
 </head>
@@ -371,7 +375,7 @@
   <div class="hero">
     <div class="hero-gradient">
       <div class="pin-circle">
-        <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <svg fill="none" viewBox="0 0 24 24" stroke="#7B2FBF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       </div>
       <div class="biz-name">Kod Security</div>
       <span class="badge coral">Outro</span>
@@ -382,7 +386,7 @@
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" style="fill: #3a3a50;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" style="fill: #D8D8E8;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <span class="num">4.2</span>
         </div>
         <div class="hero-counter">

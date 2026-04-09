@@ -10,8 +10,8 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: #08080E;
-      color: #F0F0FF;
+      background: #F5F5FA;
+      color: #1A1A2E;
       width: 390px;
       min-height: 844px;
       margin: 0 auto;
@@ -34,17 +34,17 @@
     }
     .orb-1 {
       width: 250px; height: 250px;
-      background: rgba(123, 47, 191, 0.12);
+      background: rgba(123, 47, 191, 0.06);
       top: -60px; left: -80px;
     }
     .orb-2 {
       width: 200px; height: 200px;
-      background: rgba(187, 255, 0, 0.04);
+      background: rgba(199, 107, 255, 0.04);
       bottom: 120px; right: -60px;
     }
     .orb-3 {
       width: 180px; height: 180px;
-      background: rgba(123, 47, 191, 0.08);
+      background: rgba(123, 47, 191, 0.06);
       bottom: 300px; left: 50%;
       transform: translateX(-50%);
     }
@@ -66,58 +66,60 @@
       width: 38px; height: 38px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
-      background: rgba(20, 20, 42, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 12px;
       transition: all 0.2s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
     }
     .header .back { left: 20px; }
     .header .filter { right: 20px; }
     .header .back:active,
     .header .filter:active { transform: scale(0.93); }
     .header .back svg,
-    .header .filter svg { width: 20px; height: 20px; color: #F0F0FF; }
+    .header .filter svg { width: 20px; height: 20px; color: #1A1A2E; }
     .header h1 {
       font-family: 'Sora', sans-serif;
       font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.3px;
+      color: #1A1A2E;
     }
 
     /* ── Search Bar ── */
     .search-bar {
       margin: 16px 20px 0;
-      background: rgba(20, 20, 42, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 50px;
       display: flex;
       align-items: center;
       padding: 13px 20px;
       gap: 12px;
       transition: all 0.3s;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
       position: relative;
       z-index: 2;
     }
     .search-bar:focus-within {
       border-color: rgba(123, 47, 191, 0.4);
-      box-shadow: 0 0 24px rgba(123, 47, 191, 0.15), 0 4px 16px rgba(0,0,0,0.2);
+      box-shadow: 0 0 24px rgba(123, 47, 191, 0.1), 0 4px 24px rgba(0,0,0,0.06);
     }
-    .search-bar svg { width: 18px; height: 18px; flex-shrink: 0; color: #7878A0; }
+    .search-bar svg { width: 18px; height: 18px; flex-shrink: 0; color: #9090A8; }
     .search-bar input {
       background: none;
       border: none;
       outline: none;
-      color: #F0F0FF;
+      color: #1A1A2E;
       font-family: 'Inter', sans-serif;
       font-size: 14px;
       width: 100%;
     }
-    .search-bar input::placeholder { color: #7878A0; }
+    .search-bar input::placeholder { color: #9090A8; }
 
     /* ── Filter Chips ── */
     .chips-scroll {
@@ -136,21 +138,22 @@
       border-radius: 50px;
       font-size: 13px;
       font-weight: 500;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(20, 20, 42, 0.7);
+      border: 1px solid rgba(123, 47, 191, 0.1);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      color: #7878A0;
+      color: #6B6B8A;
       cursor: pointer;
       transition: all .25s;
       font-family: 'Sora', sans-serif;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
     }
     .chip:active { transform: scale(0.95); }
     .chip.active {
       background: linear-gradient(135deg, #7B2FBF, #C76BFF);
       color: #FFFFFF;
       border-color: transparent;
-      box-shadow: 0 0 24px rgba(123, 47, 191, 0.35);
+      box-shadow: 0 0 24px rgba(123, 47, 191, 0.2);
     }
 
     /* ── Cards List ── */
@@ -164,19 +167,19 @@
     }
 
     .loc-card {
-      background: rgba(20, 20, 42, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.04);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(123, 47, 191, 0.08);
       transition: transform .2s ease, box-shadow .2s ease;
       cursor: pointer;
     }
     .loc-card:active {
       transform: scale(0.975);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08), 0 0 0 1px rgba(123, 47, 191, 0.08);
     }
 
     .card-banner {
@@ -187,21 +190,21 @@
       position: relative;
     }
     .card-banner.coral {
-      background: linear-gradient(135deg, rgba(255, 107, 107, 0.2) 0%, rgba(20, 20, 42, 0) 100%);
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
     }
     .card-banner.green {
-      background: linear-gradient(135deg, rgba(255, 165, 50, 0.2) 0%, rgba(20, 20, 42, 0) 100%);
+      background: linear-gradient(135deg, rgba(255, 165, 50, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
     }
     .card-banner.blue {
-      background: linear-gradient(135deg, rgba(80, 160, 255, 0.2) 0%, rgba(20, 20, 42, 0) 100%);
+      background: linear-gradient(135deg, rgba(80, 160, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
     }
 
     .card-banner .pin-icon {
       width: 40px; height: 40px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(123, 47, 191, 0.08);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(123, 47, 191, 0.1);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
@@ -213,6 +216,7 @@
       font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.2px;
+      color: #1A1A2E;
     }
 
     .badge {
@@ -227,18 +231,18 @@
       -webkit-backdrop-filter: blur(10px);
     }
     .badge.coral {
-      background: rgba(255, 107, 107, 0.15);
-      color: #FF6B6B;
+      background: rgba(255, 107, 107, 0.12);
+      color: #D94444;
       border: 1px solid rgba(255, 107, 107, 0.15);
     }
     .badge.green {
-      background: rgba(80, 200, 120, 0.15);
-      color: #50C878;
+      background: rgba(80, 200, 120, 0.12);
+      color: #2E8B4A;
       border: 1px solid rgba(80, 200, 120, 0.15);
     }
     .badge.blue {
-      background: rgba(80, 160, 255, 0.15);
-      color: #50A0FF;
+      background: rgba(80, 160, 255, 0.12);
+      color: #2B72CC;
       border: 1px solid rgba(80, 160, 255, 0.15);
     }
 
@@ -248,13 +252,13 @@
     .card-body .desc {
       font-family: 'Inter', sans-serif;
       font-size: 13px;
-      color: #7878A0;
+      color: #6B6B8A;
       line-height: 1.55;
     }
     .card-body .coords {
       margin-top: 8px;
       font-size: 11px;
-      color: #5a5a72;
+      color: #9090A8;
       font-family: 'SF Mono', 'Fira Code', monospace;
       letter-spacing: 0.3px;
     }
@@ -271,16 +275,16 @@
       gap: 5px;
       padding: 5px 12px;
       border-radius: 50px;
-      background: rgba(255,255,255,0.04);
+      background: rgba(123, 47, 191, 0.04);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(123, 47, 191, 0.08);
       font-size: 11px;
       font-weight: 500;
-      color: #9898B0;
+      color: #6B6B8A;
     }
     .meta-pill svg { width: 12px; height: 12px; }
-    .meta-pill .star { color: #FFD700; }
+    .meta-pill .star { color: #D4A800; }
 
     /* ── Bottom Nav ── */
     .bottom-nav {
@@ -290,10 +294,10 @@
       transform: translateX(-50%);
       width: 390px;
       height: 76px;
-      background: rgba(12, 12, 20, 0.85);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(30px);
       -webkit-backdrop-filter: blur(30px);
-      border-top: 1px solid rgba(255,255,255,0.06);
+      border-top: 1px solid rgba(0,0,0,0.06);
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -302,12 +306,12 @@
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      color: #7878A0; font-size: 10px; cursor: pointer;
+      color: #9090A8; font-size: 10px; cursor: pointer;
       font-family: 'Inter', sans-serif;
       font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-item.active { color: #BBFF00; }
+    .nav-item.active { color: #7B2FBF; }
     .nav-item svg { width: 22px; height: 22px; }
   </style>
 </head>
@@ -352,7 +356,7 @@
     <div class="loc-card">
       <div class="card-banner coral">
         <div class="pin-icon">
-          <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <svg fill="none" viewBox="0 0 24 24" stroke="#7B2FBF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div class="info">
           <span class="name">Kod Security</span>
@@ -382,7 +386,7 @@
     <div class="loc-card">
       <div class="card-banner green">
         <div class="pin-icon">
-          <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <svg fill="none" viewBox="0 0 24 24" stroke="#7B2FBF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div class="info">
           <span class="name">Restaurante do Z&eacute;</span>
@@ -412,7 +416,7 @@
     <div class="loc-card">
       <div class="card-banner blue">
         <div class="pin-icon">
-          <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <svg fill="none" viewBox="0 0 24 24" stroke="#7B2FBF" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div class="info">
           <span class="name">Bar do Jo&atilde;o</span>
