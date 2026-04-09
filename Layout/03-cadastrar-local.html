@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vinkulus - Cadastrar Local</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    font-family: 'Sora', sans-serif;
+    background: #0A0A0F;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    width: 390px;
+    height: 844px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Sora', sans-serif;
+    background: #0A0A0F;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    width: 100%;
+    height: 54px;
+    background: #0A0A0F;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 24px 8px;
+    position: relative;
+    z-index: 10;
+  }
+  .status-bar .time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .status-bar .icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .status-bar .icons svg { width: 18px; height: 18px; }
+
+  /* Map Area - Top portion */
+  .map-container {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 54px);
+    background: #0E0E18;
+    overflow: hidden;
+  }
+
+  .map-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .map-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .map-road-h {
+    position: absolute;
+    height: 3px;
+    background: rgba(255,255,255,0.035);
+    border-radius: 2px;
+  }
+  .map-road-v {
+    position: absolute;
+    width: 3px;
+    background: rgba(255,255,255,0.035);
+    border-radius: 2px;
+  }
+
+  /* User Pin with Tooltip */
+  .user-pin-group {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+  }
+
+  .tooltip {
+    background: #1A1A2E;
+    border: 1px solid rgba(102, 30, 145, 0.35);
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 20px rgba(102, 30, 145, 0.15);
+    position: relative;
+  }
+  .tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: #1A1A2E;
+    border-right: 1px solid rgba(102, 30, 145, 0.35);
+    border-bottom: 1px solid rgba(102, 30, 145, 0.35);
+  }
+  .tooltip-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+  .tooltip-detail {
+    font-size: 11px;
+    color: #9090A8;
+    margin-top: 2px;
+  }
+
+  .user-pin {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #661E91, #B864EB);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(102, 30, 145, 0.5);
+  }
+  .user-pin svg {
+    width: 22px;
+    height: 22px;
+    fill: #FFFFFF;
+  }
+
+  /* Bottom Sheet Form */
+  .bottom-sheet {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #1A1A2E;
+    border-radius: 24px 24px 0 0;
+    padding: 12px 24px 40px;
+    z-index: 20;
+    box-shadow:
+      0 -8px 40px rgba(0,0,0,0.5),
+      0 0 60px rgba(102, 30, 145, 0.08),
+      inset 0 1px 0 rgba(102, 30, 145, 0.2);
+    border-top: 1px solid rgba(102, 30, 145, 0.25);
+  }
+
+  .bottom-sheet::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(184, 100, 235, 0.4), transparent);
+    border-radius: 2px;
+  }
+
+  .drag-handle {
+    width: 36px;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50px;
+    margin: 0 auto 20px;
+  }
+
+  .sheet-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .sheet-subtitle {
+    font-size: 13px;
+    color: #9090A8;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  /* Form Fields */
+  .form-group {
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .form-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #9090A8;
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 0.3px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding: 10px 0;
+    font-size: 15px;
+    font-family: 'Sora', sans-serif;
+    color: #FFFFFF;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  .form-input::placeholder {
+    color: rgba(144, 144, 168, 0.5);
+  }
+  .form-input:focus {
+    border-bottom-color: #B864EB;
+  }
+
+  /* Focused state example for first field */
+  .form-group.focused .form-input {
+    border-bottom-color: #B864EB;
+  }
+  .form-group.focused .form-label {
+    color: #B864EB;
+  }
+
+  /* Dropdown */
+  .form-select-wrapper {
+    position: relative;
+  }
+  .form-select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding: 10px 0;
+    font-size: 15px;
+    font-family: 'Sora', sans-serif;
+    color: #FFFFFF;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+  .form-select:focus {
+    border-bottom-color: #B864EB;
+  }
+  .form-select option {
+    background: #1A1A2E;
+    color: #FFFFFF;
+  }
+  .select-arrow {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .select-arrow svg {
+    width: 20px;
+    height: 20px;
+    fill: #9090A8;
+  }
+
+  /* Submit Button */
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #661E91, #B864EB);
+    border: none;
+    border-radius: 50px;
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 0 4px 24px rgba(102, 30, 145, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-submit:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 16px rgba(102, 30, 145, 0.5);
+  }
+</style>
+</head>
+<body>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="icons">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+  </div>
+</div>
+
+<!-- Map -->
+<div class="map-container">
+  <div class="map-grid"></div>
+
+  <div class="map-road-h" style="top: 15%; left: 0; width: 100%;"></div>
+  <div class="map-road-h" style="top: 35%; left: 10%; width: 65%;"></div>
+  <div class="map-road-v" style="left: 30%; top: 0; height: 45%;"></div>
+  <div class="map-road-v" style="left: 70%; top: 5%; height: 40%;"></div>
+
+  <!-- User Pin with Tooltip -->
+  <div class="user-pin-group">
+    <div class="tooltip">
+      <div class="tooltip-name">Eddie</div>
+      <div class="tooltip-detail">Sua localização</div>
+    </div>
+    <div class="user-pin">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet Form -->
+  <div class="bottom-sheet">
+    <div class="drag-handle"></div>
+    <div class="sheet-title">Cadastrar local</div>
+    <div class="sheet-subtitle">O nome será salvo em maiúsculas.</div>
+
+    <div class="form-group focused">
+      <label class="form-label">Nome do local *</label>
+      <input type="text" class="form-input" placeholder="Ex: PADARIA DO ZÉ">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Descrição (opcional)</label>
+      <input type="text" class="form-input" placeholder="Breve descrição do local">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Categoria</label>
+      <div class="form-select-wrapper">
+        <select class="form-select">
+          <option value="outro">Outro</option>
+          <option value="comercio">Comércio</option>
+          <option value="servico">Serviço</option>
+          <option value="alimentacao">Alimentação</option>
+          <option value="saude">Saúde</option>
+          <option value="educacao">Educação</option>
+        </select>
+        <span class="select-arrow">
+          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <button class="btn-submit">CADASTRAR</button>
+  </div>
+</div>
+
+</body>
+</html>

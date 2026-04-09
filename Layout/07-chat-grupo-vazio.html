@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>07 - Chat Grupo Vazio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: 'Sora', sans-serif;
+    background: #0A0A0F;
+    color: #FFFFFF;
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .screen {
+    width: 390px;
+    height: 844px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 44px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #1A1A2E, #661E91);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .status-bar span { opacity: 0.8; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1A1A2E 30%, rgba(102, 30, 145, 0.6));
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(102, 30, 145, 0.25);
+  }
+  .header-back {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .header-back svg { width: 20px; height: 20px; }
+  .header-info { flex: 1; min-width: 0; }
+  .header-info .name {
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+  }
+  .header-info .members {
+    font-size: 12px;
+    color: #9090A8;
+    margin-top: 2px;
+  }
+  .header-actions { display: flex; gap: 16px; }
+  .header-actions .icon-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    cursor: pointer;
+    border: none;
+  }
+  .header-actions .icon-btn svg { width: 18px; height: 18px; }
+
+  /* Chat area */
+  .chat-area {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #0A0A0F;
+  }
+
+  /* Watermark pattern */
+  .chat-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M10 30 Q10 15 25 15 L35 15 Q50 15 50 30 Q50 45 35 45 L20 45 L12 52 L14 44 Q10 40 10 30Z' fill='none' stroke='%23661E91' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+  }
+  .empty-state .bubble-icon {
+    width: 80px;
+    height: 80px;
+    opacity: 0.3;
+  }
+  .empty-state .bubble-icon svg { width: 100%; height: 100%; }
+  .empty-state p {
+    color: #9090A8;
+    font-size: 14px;
+    text-align: center;
+    padding: 0 40px;
+    line-height: 1.5;
+  }
+
+  /* Input bar */
+  .input-bar {
+    padding: 12px 16px 28px;
+    background: #12121E;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(102, 30, 145, 0.15);
+  }
+  .input-field {
+    flex: 1;
+    height: 44px;
+    border-radius: 50px;
+    border: 1px solid rgba(144, 144, 168, 0.2);
+    background: rgba(255,255,255,0.06);
+    padding: 0 18px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    color: #9090A8;
+    outline: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .input-field::placeholder { color: #9090A8; }
+  .send-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(102, 30, 145, 0.3);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .send-btn svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>&#x1F4F6; &#x1F50B;</span>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-back">
+      <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </div>
+    <div class="header-info">
+      <div class="name">Dose diaria de Psicologia</div>
+      <div class="members">1 membro</div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v-2"/>
+          <circle cx="9" cy="7" r="4" stroke="#FFFFFF" fill="none"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 8v6M22 11h-6"/>
+        </svg>
+      </button>
+      <button class="icon-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9A2.25 2.25 0 0013.5 5.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="chat-area">
+    <div class="empty-state">
+      <div class="bubble-icon">
+        <svg viewBox="0 0 80 80" fill="none">
+          <path d="M12 38C12 22 24 14 40 14C56 14 68 22 68 38C68 54 56 58 40 58L20 58L14 66L16 56C12 52 12 46 12 38Z" stroke="#9090A8" stroke-width="2.5" fill="none"/>
+          <circle cx="30" cy="38" r="3" fill="#9090A8" opacity="0.5"/>
+          <circle cx="40" cy="38" r="3" fill="#9090A8" opacity="0.5"/>
+          <circle cx="50" cy="38" r="3" fill="#9090A8" opacity="0.5"/>
+        </svg>
+      </div>
+      <p>Seja o primeiro a enviar uma mensagem!</p>
+    </div>
+  </div>
+
+  <!-- Input Bar -->
+  <div class="input-bar">
+    <input class="input-field" type="text" placeholder="Somente leitura. Solicite entrada para participar" disabled>
+    <button class="send-btn" disabled>
+      <svg fill="none" viewBox="0 0 24 24" stroke="#FFFFFF" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+</div>
+</body>
+</html>

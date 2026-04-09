@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vinkulus - Mapa Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    font-family: 'Sora', sans-serif;
+    background: #0A0A0F;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    width: 390px;
+    height: 844px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Sora', sans-serif;
+    background: #0A0A0F;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    width: 100%;
+    height: 54px;
+    background: #0A0A0F;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 24px 8px;
+    position: relative;
+    z-index: 10;
+  }
+  .status-bar .time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .status-bar .icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .status-bar .icons svg { width: 18px; height: 18px; }
+
+  /* Map Area */
+  .map-container {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 54px - 82px);
+    background: #1E1E2A;
+    overflow: hidden;
+  }
+
+  /* Grid lines to simulate map */
+  .map-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .map-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Simulated road lines */
+  .map-road-h {
+    position: absolute;
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+  }
+  .map-road-v {
+    position: absolute;
+    width: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+  }
+
+  /* User Location Pin */
+  .user-pin-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+  }
+
+  /* Pulse animation */
+  .location-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(66, 133, 244, 0.15);
+    animation: pulse 2s ease-out infinite;
+  }
+  .location-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    background: rgba(66, 133, 244, 0.2);
+    animation: pulse 2s ease-out infinite 0.3s;
+  }
+  @keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+  }
+
+  .user-pin {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #661E91, #B864EB);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(102, 30, 145, 0.5);
+    z-index: 2;
+  }
+  .user-pin svg {
+    width: 22px;
+    height: 22px;
+    fill: #FFFFFF;
+  }
+
+  /* Floating Action Buttons */
+  .fab-group {
+    position: absolute;
+    right: 16px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 6;
+  }
+  .fab {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .fab-purple {
+    background: linear-gradient(135deg, #661E91, #B864EB);
+  }
+  .fab-coral {
+    background: linear-gradient(135deg, #E87461, #F5A089);
+  }
+  .fab svg {
+    width: 22px;
+    height: 22px;
+    fill: #FFFFFF;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 82px;
+    background: #12121E;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding-top: 10px;
+    border-top: 1px solid rgba(102, 30, 145, 0.2);
+    z-index: 10;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    min-width: 56px;
+  }
+  .nav-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: #9090A8;
+  }
+  .nav-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #9090A8;
+    letter-spacing: 0.3px;
+  }
+
+  /* Active nav item */
+  .nav-item.active .nav-icon svg {
+    fill: url(#purpleGrad);
+  }
+  .nav-item.active .nav-label {
+    color: #BBFF00;
+    font-weight: 600;
+  }
+  .nav-item.active .nav-icon {
+    position: relative;
+  }
+  .nav-item.active .nav-icon::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: #BBFF00;
+    border-radius: 50%;
+  }
+
+  /* SVG gradient definition */
+  .svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG Gradient Defs -->
+<svg class="svg-defs">
+  <defs>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#661E91"/>
+      <stop offset="100%" stop-color="#B864EB"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="icons">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+  </div>
+</div>
+
+<!-- Map -->
+<div class="map-container">
+  <div class="map-grid"></div>
+
+  <!-- Simulated roads -->
+  <div class="map-road-h" style="top: 25%; left: 0; width: 100%;"></div>
+  <div class="map-road-h" style="top: 55%; left: 10%; width: 60%;"></div>
+  <div class="map-road-h" style="top: 75%; left: 20%; width: 80%;"></div>
+  <div class="map-road-v" style="left: 30%; top: 0; height: 100%;"></div>
+  <div class="map-road-v" style="left: 65%; top: 15%; height: 70%;"></div>
+  <div class="map-road-v" style="left: 85%; top: 30%; height: 50%;"></div>
+
+  <!-- User Pin -->
+  <div class="user-pin-container">
+    <div class="location-pulse"></div>
+    <div class="user-pin">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    </div>
+  </div>
+
+  <!-- Floating Action Buttons -->
+  <div class="fab-group">
+    <button class="fab fab-purple">
+      <svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+    </button>
+    <button class="fab fab-coral">
+      <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <div class="nav-item active">
+    <div class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z" fill="url(#purpleGrad)"/></svg>
+    </div>
+    <span class="nav-label">Mapa</span>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    </div>
+    <span class="nav-label">Locais</span>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+    </div>
+    <span class="nav-label">Grupos</span>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+    </div>
+    <span class="nav-label">Chat</span>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    </div>
+    <span class="nav-label">Perfil</span>
+  </div>
+</div>
+
+</body>
+</html>
